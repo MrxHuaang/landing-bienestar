@@ -47,13 +47,13 @@ export default function Contact() {
                   {details.map(({ label, value }, i) => (
                     <div
                       key={label}
-                      className="grid grid-cols-12 items-baseline gap-3 border-t border-white/15 py-4"
+                      className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1.5 border-t border-white/15 py-4 sm:grid-cols-[4.5rem_7rem_minmax(0,1fr)]"
                     >
-                      <span className="index col-span-2 text-sm text-accent-soft">
+                      <span className="index text-sm text-accent-soft">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="label-sm col-span-3 text-bone/60">{label}</span>
-                      <div className="col-span-7">
+                      <span className="label-sm text-bone/60">{label}</span>
+                      <div className="col-start-2 min-w-0 sm:col-start-auto">
                         <span className="text-bone">{value}</span>
                       </div>
                     </div>
