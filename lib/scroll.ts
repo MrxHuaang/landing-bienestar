@@ -1,4 +1,5 @@
 import type Lenis from "lenis";
+import { prefersReducedMotion } from "./motion";
 
 declare global {
   interface Window {
@@ -18,6 +19,9 @@ export function scrollToHash(href: string, offset = -72) {
   if (window.__lenis) {
     window.__lenis.scrollTo(el as HTMLElement, { offset });
   } else {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
   }
 }

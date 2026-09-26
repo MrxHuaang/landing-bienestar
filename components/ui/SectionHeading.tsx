@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 import Reveal from "./Reveal";
 import SplitLines from "./SplitLines";
 
@@ -28,6 +29,7 @@ export default function SectionHeading({
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {

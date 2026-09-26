@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, type ElementType, type ReactNode } from "react
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { DUR, GSAP_EASE_EXPO } from "@/lib/motion";
+import { DUR, GSAP_EASE_EXPO, prefersReducedMotion } from "@/lib/motion";
 
 type Props = {
   children: ReactNode;
@@ -32,7 +32,7 @@ export default function SplitLines({
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
     let split: SplitText | undefined;

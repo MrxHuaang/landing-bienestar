@@ -67,8 +67,10 @@ Materiales por efecto:
 - **Magnetic** (spring hacia el cursor): CTAs primarios y iconos sociales.
 - Exits al ~75% de la duración de entrada. Prohibido bounce/elastic.
 
-Reduced motion: coreografías GSAP no se montan (gate en `useGsapReady`),
-Framer usa `MotionConfig reducedMotion="user"`, marquee queda estático.
+Reduced motion: coreografías GSAP y Lenis no se montan (gate
+`prefersReducedMotion()` de `lib/motion.ts` en cada efecto), Framer usa
+`MotionConfig reducedMotion="user"` + `useReducedMotion` en magnetic/tilt,
+marquee queda estático.
 Contenido nunca se oculta detrás de una animación.
 
 ## Layout

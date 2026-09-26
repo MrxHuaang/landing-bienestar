@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 type Props = {
   items: string[];
@@ -19,7 +20,8 @@ export default function Marquee({ items, className = "" }: Props) {
 
   useLayoutEffect(() => {
     const track = wrapRef.current?.querySelector<HTMLElement>(".marquee-track");
-    if (!track) return;
+    // Movimiento reducido: la cinta queda estática (contenido visible).
+    if (!track || prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -15,7 +16,7 @@ import Button from "@/components/ui/Button";
 import Magnetic from "@/components/ui/Magnetic";
 import { ArrowDownIcon } from "@/components/ui/icons";
 import { scrollToHash } from "@/lib/scroll";
-import { DUR, EASE, GSAP_EASE_EXPO } from "@/lib/motion";
+import { DUR, EASE, GSAP_EASE_EXPO, prefersReducedMotion } from "@/lib/motion";
 
 const lines = [
   { text: "Bienvenido a un", accent: false, drift: -5 },
@@ -30,6 +31,9 @@ const enfoques = [
 ];
 
 function TiltPortrait() {
+  // Los motion values de `style` no pasan por MotionConfig: el tilt se
+  // desactiva a mano con movimiento reducido.
+  const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 220, damping: 22 });
@@ -38,6 +42,7 @@ function TiltPortrait() {
   const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -53,7 +58,7 @@ function TiltPortrait() {
       onPointerLeave={onLeave}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       initial={{ rotate: -2 }}
-      whileHover={{ rotate: 0 }}
+      whileHover={reduceMotion ? undefined : { rotate: 0 }}
       className="relative mx-auto w-full max-w-sm"
     >
       <div className="hero-portrait relative aspect-[4/5] overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(20,32,26,0.5)]">
@@ -76,10 +81,17 @@ function TiltPortrait() {
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  // MotionConfig solo quita transforms; la opacidad seguiría esperando los
+  // delays de la coreografía. Con movimiento reducido el copy aparece ya.
+  const reduceMotion = useReducedMotion();
+  const enter = (delay: number, ease?: typeof EASE) =>
+    reduceMotion ? { duration: 0 } : { duration: 0.7, delay, ease };
 
   /* Coreografía de entrada — una sola timeline bien ensayada.
      useLayoutEffect setea estados iniciales antes del primer paint (sin flash). */
   useLayoutEffect(() => {
+    // Movimiento reducido: no se monta nada, el hero queda en su estado final.
+    if (prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -190,7 +202,7 @@ export default function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.15, ease: EASE }}
+              transition={enter(1.15, EASE)}
               className="text-lead max-w-xl text-ink-soft"
             >
               Soy <span className="font-medium text-ink">Angela Sophia</span>, psicóloga
@@ -202,7 +214,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.28, ease: EASE }}
+              transition={enter(1.28, EASE)}
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <Magnetic>
@@ -227,7 +239,7 @@ export default function Hero() {
             <motion.ul
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1.45 }}
+              transition={enter(1.45)}
               className="mt-12 max-w-md"
             >
               <li className="label mb-2 text-muted">Acompañamiento —</li>

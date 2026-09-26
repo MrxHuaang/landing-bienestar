@@ -7,6 +7,7 @@ import { InstagramIcon, TikTokIcon, YouTubeIcon, WhatsAppIcon } from "@/componen
 import Magnetic from "@/components/ui/Magnetic";
 import { navLinks, social, contact } from "@/lib/config";
 import { scrollToHash } from "@/lib/scroll";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const socials = [
   { href: social.instagram, label: "Instagram", Icon: InstagramIcon },
@@ -21,6 +22,7 @@ export default function Footer() {
 
   /* Wordmark gigante deslizándose en horizontal con el scroll. */
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {

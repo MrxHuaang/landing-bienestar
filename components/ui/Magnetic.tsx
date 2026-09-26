@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -14,17 +14,19 @@ type Props = {
 /**
  * Imanta su contenido hacia el cursor (agencia clásica). Solo actúa en
  * dispositivos con hover real; en touch y reduced-motion es un div inerte
- * (MotionConfig reducedMotion="user" anula los transforms).
+ * (los motion values de `style` no pasan por MotionConfig, por eso el gate
+ * con useReducedMotion).
  */
 export default function Magnetic({ children, strength = 0.3, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 180, damping: 14, mass: 0.3 });
   const springY = useSpring(y, { stiffness: 180, damping: 14, mass: 0.3 });
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !ref.current) return;
+    if (reduceMotion || e.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
     y.set((e.clientY - (rect.top + rect.height / 2)) * strength);

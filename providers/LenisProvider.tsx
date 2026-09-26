@@ -4,12 +4,15 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Scroll suave global (Lenis) sincronizado con GSAP ScrollTrigger.
+ * Con movimiento reducido no se monta: queda el scroll nativo.
  */
 export default function LenisProvider() {
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
