@@ -112,12 +112,12 @@ export default function Services() {
                   </span>
                 </div>
 
-                <div className="min-w-0 md:col-span-4">
+                <div className="@container min-w-0 md:col-span-4">
                   <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent-deep transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-6 w-6" />
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-h2 w-full min-w-0 break-words text-ink">{title}</h3>
+                    <h3 className="text-h2 text-h2-fit w-full min-w-0 text-ink">{title}</h3>
                     {badge && (
                       <span className="label-sm shrink-0 rounded-full bg-accent-soft px-2.5 py-1 text-accent-deep">
                         {badge}

@@ -100,6 +100,15 @@ body {
   letter-spacing: -0.03em;
 }
 
+/* h2 dentro de una columna estrecha (@container): el tamaño se limita al
+   ancho de la columna para que la palabra más larga quepa entera y el
+   título solo corte en espacios, nunca a mitad de palabra. */
+.text-h2-fit {
+  font-size: min(clamp(1.8rem, 1.1rem + 2.6vw, 3.15rem), 12cqi);
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
 .text-lead {
   font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.35rem);
   line-height: 1.6;
