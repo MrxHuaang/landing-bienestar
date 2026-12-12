@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Instrument_Serif, Instrument_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import LenisProvider from "@/providers/LenisProvider";
-import MotionProvider from "@/providers/MotionProvider";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site, contact, social } from "@/lib/config";
 
-const bricolage = Bricolage_Grotesque({
+const serif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-serif-face",
   display: "swap",
 });
 
@@ -96,17 +96,15 @@ export default function RootLayout({
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${bricolage.variable} ${instrument.variable}`}
+      className={`${serif.variable} ${instrument.variable}`}
     >
       <body className="min-h-screen antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className="grain pointer-events-none fixed inset-0 z-[1050]" aria-hidden />
-        <ScrollProgress />
         <LenisProvider />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <GoogleAnalytics gaId={site.gaId} />
       </body>
     </html>

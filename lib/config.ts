@@ -38,7 +38,7 @@ export const whatsappMessages = {
   general:
     "Hola, me gustaría obtener más información sobre tus servicios.",
   individual:
-    "Hola, estoy interesad@ en agendar una sesión de acompañamiento individual. ¿Podrías brindarme más información?",
+    "Hola, me gustaría agendar una sesión presencial en Pereira. ¿Podrías brindarme más información?",
   online:
     "Hola, me interesa el acompañamiento online. ¿Qué plataforma utilizas y cómo podemos agendar una sesión?",
   grupal:
@@ -50,8 +50,8 @@ export const whatsappMessages = {
 export type WhatsAppIntent = keyof typeof whatsappMessages;
 
 export const navLinks = [
-  { name: "Inicio", href: "#home" },
-  { name: "Sobre mí", href: "#about" },
   { name: "Servicios", href: "#services" },
+  { name: "Sobre mí", href: "#about" },
+  { name: "Preguntas frecuentes", href: "#faq" },
   { name: "Contacto", href: "#contact" },
 ] as const;

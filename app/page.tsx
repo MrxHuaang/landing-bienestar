@@ -1,25 +1,33 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
-import Pause from "@/components/sections/Pause";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Contact from "@/components/sections/Contact";
-import WhatsAppFloating from "@/components/ui/WhatsAppFloating";
+import Journey from "@/components/Journey";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <Journey>
         <Hero />
+        <div className="paper">
+          <section id="intro" className="intro">
+            <span className="symbol" aria-hidden />
+            <p>
+              {"A veces cuesta poner en palabras lo que sientes.".split(" ").map(word => (
+                <span key={word}>{word} </span>
+              ))}
+              <em>Podemos empezar por ahí.</em>
+            </p>
+          </section>
+          <Services />
+        </div>
         <About />
-        <Pause />
-        <Services />
         <Contact />
-      </main>
+      </Journey>
       <Footer />
-      <WhatsAppFloating />
     </>
   );
 }

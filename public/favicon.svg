@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="24" fill="#2f5d4e"/>
-  <path d="M28 76 L48 24 L52 24 L72 76 L63 76 L58 62 L42 62 L37 76 Z M45.5 54 L54.5 54 L50 41 Z" fill="#eceae3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 92 92" fill="#21473a"><rect x="-6" y="-10" width="92" height="92" rx="21" fill="#eceae3"/>
+  <circle cx="40" cy="16" r="6"/>
+  <path d="M38 48C15 47 2 32 3 5c23 4 35 16 35 36C33 30 24 21 14 16c11 9 18 19 24 32ZM42 48C65 47 78 32 77 5 54 9 42 21 42 41c5-11 14-20 24-25-11 9-18 19-24 32Z"/>
+  <path d="M38 52C26 45 13 48 6 65c16 5 27-1 32-13ZM42 52C54 45 67 48 74 65c-16 5-27-1-32-13Z"/>
 </svg>

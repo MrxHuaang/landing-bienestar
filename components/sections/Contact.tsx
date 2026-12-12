@@ -1,83 +1,38 @@
-import Image from "next/image";
-import Reveal from "@/components/ui/Reveal";
-import SectionHeading from "@/components/ui/SectionHeading";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import Magnetic from "@/components/ui/Magnetic";
-import { contact } from "@/lib/config";
-import { scaleIn } from "@/lib/motion";
+import { Arrow } from "@/components/ui/Links";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const details = [
-  { label: "Ubicación", value: contact.location },
-  { label: "Modalidad", value: "Presencial y online" },
+const questions = [
+  ["¿Qué pasa en la primera sesión?", "Hablamos de lo que te trae a consulta, de lo que te gustaría cambiar y de cómo podemos trabajar juntos. Puedes hacer preguntas y decidir con calma si quieres continuar."],
+  ["¿Y si no sé por dónde empezar?", "Puedes contarme cómo ha sido tu semana o qué te hizo pensar en pedir una cita. Te iré haciendo preguntas y tú decides qué compartir."],
+  ["¿Lo que hablemos es confidencial?", "La consulta es un espacio privado. Al comenzar te explicaré cómo cuido tu información y cuáles son los límites de la confidencialidad."],
+  ["¿Cómo agendo y cuánto cuesta?", "Escríbeme por WhatsApp y dime si prefieres una sesión presencial u online. Te compartiré los horarios y la tarifa antes de que confirmes tu cita."],
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-y relative overflow-hidden px-5 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          index="03"
-          eyebrow="Contacto"
-          title="Da el primer paso hacia tu bienestar"
-        />
-
-        <Reveal className="mt-14" variants={scaleIn}>
-          <div className="glass-dark relative overflow-hidden rounded-[2rem] p-8 text-bone sm:p-12">
-            <div className="relative grid gap-12 lg:grid-cols-12">
-              {/* Izquierda: CTA */}
-              <div className="lg:col-span-7">
-                <span className="label text-accent-soft">[ Escríbeme ]</span>
-                <h3 className="text-h1 mt-4 text-bone">
-                  Estoy aquí para acompañarte
-                </h3>
-                <p className="mt-4 max-w-md text-bone/75">
-                  Si tienes dudas antes de agendar tu primera sesión, escríbeme.
-                  Podemos hablar con calma y sin compromiso.
-                </p>
-                <div className="mt-8">
-                  <Magnetic>
-                    <WhatsAppButton intent="consulta" size="lg">
-                      Escríbeme por WhatsApp
-                    </WhatsAppButton>
-                  </Magnetic>
-                </div>
-
-                {/* Detalles indexados */}
-                <div className="mt-10 max-w-md">
-                  {details.map(({ label, value }, i) => (
-                    <div
-                      key={label}
-                      className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1.5 border-t border-white/15 py-4 sm:grid-cols-[4.5rem_7rem_minmax(0,1fr)]"
-                    >
-                      <span className="index text-sm text-accent-soft">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="label-sm text-bone/60">{label}</span>
-                      <div className="col-start-2 min-w-0 sm:col-start-auto">
-                        <span className="text-bone">{value}</span>
-                      </div>
-                    </div>
-                  ))}
-                  <div className="border-t border-white/15" />
-                </div>
-              </div>
-
-              {/* Derecha: retrato */}
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
-                  <Image
-                    src="/images/angela-contacto.jpg"
-                    alt="Ángela Sophia en su espacio de acompañamiento"
-                    fill
-                    sizes="(max-width: 1024px) 90vw, 35vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <>
+      <section id="faq" className="faq wrap">
+        <h2>Antes de <em>tu cita</em></h2>
+        <div>
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}<span className="plus" aria-hidden /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="contact" className="contact">
+        <div className="closing">
+          <p className="eyebrow">Primera sesión</p>
+          <h2>¿Hablamos?</h2>
+          <p>Agenda tu primera sesión de acompañamiento psicológico online a una tarifa especial.</p>
+          <a className="pill" href={buildWhatsAppUrl("consulta")} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon width="19" /> Escríbeme por WhatsApp <Arrow />
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
