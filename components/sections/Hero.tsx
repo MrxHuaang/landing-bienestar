@@ -20,7 +20,7 @@ export default function Hero() {
       <div className="horizon">
         <a href="#about" className="meet">
           <Image src="/assets/profile-image.jpg" alt="" width={58} height={58} />
-          <span>Ángela Sophia<small>Psicóloga en Pereira y online</small></span>
+          <span>Angela Sophia<small>Psicóloga en Pereira y online</small></span>
         </a>
         <a href="#intro" className="down" aria-label="Explorar el acompañamiento">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>

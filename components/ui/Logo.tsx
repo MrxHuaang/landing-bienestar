@@ -1,8 +1,8 @@
 export default function Logo() {
   return (
-    <a href="#home" className="brand" aria-label="Ángela Sophia, inicio">
+    <a href="#home" className="brand" aria-label="Angela Sophia, inicio">
       <span className="symbol" aria-hidden="true" />
-      <span>Ángela Sophia<small>Psicóloga</small></span>
+      <span>Angela Sophia<small>Psicóloga</small></span>
     </a>
   );
 }

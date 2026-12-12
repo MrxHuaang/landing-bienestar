@@ -1,6 +1,6 @@
-# Identidad de Ángela Sophia
+# Identidad de Angela Sophia
 
-La portada abre sobre un valle entre montañas. El paisaje y las tres escenas de servicios son imágenes ilustrativas generadas para la web. El retrato de Ángela procede de sus materiales originales.
+La portada abre sobre un valle entre montañas. El paisaje y las tres escenas de servicios son imágenes ilustrativas generadas para la web. El retrato de Angela procede de sus materiales originales.
 
 ## Marca
 

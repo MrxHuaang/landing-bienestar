@@ -21,9 +21,9 @@ const instrument = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
-  title: "Ángela Sophia | Psicóloga en Pereira, Risaralda",
+  title: "Angela Sophia | Psicóloga en Pereira, Risaralda",
   description:
-    "Psicóloga en Pereira, Risaralda | Ángela Sophia. Terapia individual y online para ansiedad, depresión, autoestima. Especializada en acompañamiento emocional para adultos y adolescentes. ¡Agenda tu cita!",
+    "Psicóloga en Pereira, Risaralda | Angela Sophia. Terapia individual y online para ansiedad, depresión, autoestima. Especializada en acompañamiento emocional para adultos y adolescentes. ¡Agenda tu cita!",
   keywords: [
     "psicóloga en Pereira",
     "psicología Pereira",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "acompañamiento emocional",
     "bienestar mental",
   ],
-  authors: [{ name: "Ángela Sophia" }],
+  authors: [{ name: "Angela Sophia" }],
   alternates: { canonical: "/" },
   icons: {
     icon: [
@@ -50,15 +50,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     url: "/",
-    siteName: "Ángela Sophia Psicología",
-    title: "Ángela Sophia | Psicóloga en Pereira, Risaralda",
+    siteName: "Angela Sophia Psicología",
+    title: "Angela Sophia | Psicóloga en Pereira, Risaralda",
     description:
       "Terapia psicológica profesional en Pereira. Especializada en acompañamiento emocional para adultos y adolescentes. Agenda tu cita.",
-    images: [{ url: "/assets/profile-image.jpg", width: 700, height: 1225, alt: "Ángela Sophia" }],
+    images: [{ url: "/assets/profile-image.jpg", width: 700, height: 1225, alt: "Angela Sophia" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ángela Sophia | Psicóloga en Pereira, Risaralda",
+    title: "Angela Sophia | Psicóloga en Pereira, Risaralda",
     description:
       "Terapia psicológica profesional en Pereira. Especializada en acompañamiento emocional para adultos y adolescentes.",
     images: ["/assets/profile-image.jpg"],
@@ -73,7 +73,7 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ángela Sophia",
+  name: "Angela Sophia",
   jobTitle: "Psicóloga",
   description:
     "Psicóloga profesional en Pereira, Risaralda. Especializada en acompañamiento emocional para adultos y adolescentes.",

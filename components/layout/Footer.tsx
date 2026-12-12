@@ -8,7 +8,7 @@ export default function Footer() {
       <Logo />
       <div>{contact.location}<br /><a href={social.whatsapp}>{contact.phone}</a></div>
       <Socials />
-      <small>© {new Date().getFullYear()} Ángela Sophia · Diseño y desarrollo por <a href="https://www.instagram.com/juan.ordonezz/">Juan Ordóñez</a></small>
+      <small>© {new Date().getFullYear()} Angela Sophia · Diseño y desarrollo por <a href="https://www.instagram.com/juan.ordonezz/">Juan Ordóñez</a></small>
     </footer>
   );
 }

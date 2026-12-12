@@ -21,7 +21,7 @@ individual, online, comunidad de talleres).
 
 ## Tono y recorrido
 
-Ángela habla en primera persona y tutea al visitante. La página invita a reconocer lo que uno siente, elegir entre atención presencial, online o talleres, conocer a la psicóloga y resolver dudas antes de reservar.
+Angela habla en primera persona y tutea al visitante. La página invita a reconocer lo que uno siente, elegir entre atención presencial, online o talleres, conocer a la psicóloga y resolver dudas antes de reservar.
 
 El acceso a WhatsApp permanece en la cabecera. Las sesiones individuales abren una conversación con un mensaje según la modalidad. Los talleres llevan a la comunidad. La página anuncia una tarifa especial para la primera sesión online sin publicar importes.
 

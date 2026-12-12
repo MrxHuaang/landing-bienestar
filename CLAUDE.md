@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Ángela Sophia — Psicología
+# Angela Sophia — Psicología
 
 ## Comandos de desarrollo
 - Servidor de desarrollo: `npm run dev`

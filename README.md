@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="public/assets/favicon.png" alt="Ángela Sophia" width="96" />
+<img src="public/assets/favicon.png" alt="Angela Sophia" width="96" />
 
-# Ángela Sophia — Psicología
+# Angela Sophia — Psicología
 
-Landing editorial para el consultorio de psicología de Ángela Sophia en Pereira, Risaralda.
+Landing editorial para el consultorio de psicología de Angela Sophia en Pereira, Risaralda.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.10-000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
