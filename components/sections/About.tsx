@@ -40,7 +40,7 @@ const formacion = [
 
 export default function About() {
   return (
-    <section id="about" className="section-y relative overflow-hidden px-5 sm:px-8">
+    <section id="about" className="section-y relative overflow-clip px-5 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           index="01"
@@ -50,8 +50,8 @@ export default function About() {
 
         <div className="mt-16 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Retrato */}
-          <Reveal variants={fadeUp} className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
+          <Reveal variants={fadeUp} className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-sm">
               <ParallaxFrame className="relative aspect-[3/4] overflow-hidden rounded-2xl">
                 <Image
                   src="/assets/profile-image.jpg"

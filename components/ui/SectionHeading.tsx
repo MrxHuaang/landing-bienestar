@@ -33,6 +33,16 @@ export default function SectionHeading({
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      gsap.from(".sh-title", {
+        xPercent: index === "02" ? -10 : 10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top bottom",
+          end: "top 38%",
+          scrub: 0.35,
+        },
+      });
       gsap.from(".sh-rule", {
         scaleX: 0,
         transformOrigin: "left",
@@ -43,17 +53,17 @@ export default function SectionHeading({
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [index]);
 
   return (
     <div ref={rootRef} className={className}>
       <div className="sh-rule rule" />
-      <div className="grid gap-x-6 gap-y-8 pt-6 md:grid-cols-12">
-        <Reveal className="flex items-start gap-4 md:col-span-4">
+      <div className="grid gap-x-6 gap-y-8 pt-6 lg:grid-cols-12">
+        <Reveal className="flex items-start gap-4 lg:col-span-4">
           <span className="index text-2xl leading-none text-accent">{index}</span>
           <span className="label mt-1 text-muted">{eyebrow}</span>
         </Reveal>
-        <div className="min-w-0 md:col-span-8">
+        <div className="sh-title min-w-0 lg:col-span-8">
           <SplitLines as="h2" className="text-display text-ink">
             {title}
           </SplitLines>

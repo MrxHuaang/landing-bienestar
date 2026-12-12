@@ -12,6 +12,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import Bloom from "@/components/ui/Bloom";
 import Button from "@/components/ui/Button";
 import Magnetic from "@/components/ui/Magnetic";
 import { ArrowDownIcon } from "@/components/ui/icons";
@@ -19,9 +20,9 @@ import { scrollToHash } from "@/lib/scroll";
 import { DUR, EASE, GSAP_EASE_EXPO, prefersReducedMotion } from "@/lib/motion";
 
 const lines = [
-  { text: "Bienvenido a un", accent: false, drift: -5 },
-  { text: "encuentro", accent: false, drift: 7 },
-  { text: "contigo mismo", accent: true, drift: -4 },
+  { text: "Bienvenido a un", accent: false, drift: 4 },
+  { text: "encuentro", accent: false, drift: 15 },
+  { text: "contigo mismo", accent: true, drift: -2 },
 ];
 
 const enfoques = [
@@ -121,6 +122,21 @@ export default function Hero() {
           "<",
         );
 
+      tl.from(".hero-bloom", {
+        rotation: -95, scale: 0, duration: 1.15, ease: "power3.out",
+      }, 0.8);
+
+      gsap.to(".hero-orbit", {
+        rotation: 145,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "center top",
+          scrub: 0.45,
+        },
+      });
+
       /* Scroll: parallax vertical + deriva horizontal por línea. */
       gsap.to(".hero-portrait", {
         yPercent: 12,
@@ -174,7 +190,7 @@ export default function Hero() {
               Psicóloga · Pereira [Colombia]
             </span>
           </span>
-          <span className="line-mask hidden sm:block">
+          <span className="line-mask max-sm:!hidden">
             <span className="hero-meta label block">Bienestar emocional</span>
           </span>
         </div>
@@ -191,24 +207,28 @@ export default function Hero() {
                 className={`hero-line-inner block ${l.accent ? "text-accent" : ""}`}
               >
                 {l.text}
+                {i === 1 && (
+                  <span className="hero-orbit ml-[0.18em] inline-block align-middle">
+                    <Bloom compact className="hero-bloom size-[0.84em] text-accent" />
+                  </span>
+                )}
               </span>
             </span>
           ))}
         </h1>
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-16 grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Copy */}
-          <div className="hero-copy order-2 min-w-0 lg:order-1 lg:col-span-7">
+          <div className="hero-copy min-w-0 lg:col-span-7">
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={enter(1.15, EASE)}
               className="text-lead max-w-xl text-ink-soft"
             >
-              Soy <span className="font-medium text-ink">Angela Sophia</span>, psicóloga
-              con un enfoque innovador en acompañamiento. Te acompaño en tu camino hacia
-              el <span className="font-medium text-ink">bienestar emocional</span> con
-              una perspectiva fresca y métodos actualizados.
+              Soy <span className="font-medium text-ink">Angela Sophia</span>, psicóloga.
+              Te acompaño a entender lo que sientes y a encontrar nuevas formas de
+              afrontar lo que estás viviendo.
             </motion.p>
 
             <motion.div
@@ -258,7 +278,7 @@ export default function Hero() {
           </div>
 
           {/* Retrato: clip-reveal en la entrada + tilt 3D al cursor */}
-          <div className="order-1 lg:order-2 lg:col-span-5">
+          <div className="lg:col-span-5">
             <TiltPortrait />
           </div>
         </div>

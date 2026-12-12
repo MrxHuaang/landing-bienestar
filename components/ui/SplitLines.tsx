@@ -36,39 +36,39 @@ export default function SplitLines({
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
     let split: SplitText | undefined;
-    let tween: gsap.core.Tween | undefined;
+    let disposed = false;
 
     // Partir después de cargar fuentes: líneas correctas con Bricolage.
     const run = () => {
-      if (!el.isConnected) return;
+      if (disposed || !el.isConnected) return;
       split = SplitText.create(el, {
         type: "lines",
         mask: "lines",
         linesClass: "split-line",
-      });
-      tween = gsap.from(split.lines, {
-        yPercent: 112,
-        duration: DUR.hero,
-        ease: GSAP_EASE_EXPO,
-        stagger: 0.09,
-        delay,
-        ...(immediate
-          ? {}
-          : {
-              scrollTrigger: {
-                trigger: el,
-                start: "top 88%",
-                once: true,
-              },
-            }),
+        autoSplit: true,
+        onSplit: (self) => gsap.from(self.lines, {
+          yPercent: 112,
+          duration: DUR.hero,
+          ease: GSAP_EASE_EXPO,
+          stagger: 0.09,
+          delay,
+          ...(immediate
+            ? {}
+            : {
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 88%",
+                  once: true,
+                },
+              }),
+        }),
       });
     };
 
     document.fonts.ready.then(run);
 
     return () => {
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
+      disposed = true;
       split?.revert();
     };
   }, [delay, immediate]);

@@ -71,17 +71,23 @@ body {
 .text-mega {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
   font-weight: 800;
-  font-size: clamp(3rem, 0.6rem + 9.5vw, 9.5rem);
-  line-height: 0.86;
+  font-size: min(12.1vw, 9.6rem);
+  line-height: 0.94;
   letter-spacing: -0.045em;
 }
 
 .text-display {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
   font-weight: 700;
-  font-size: clamp(2.9rem, 1rem + 7.4vw, 7.5rem);
-  line-height: 0.9;
+  font-size: min(12.5vw, 7.5rem);
+  line-height: 0.98;
   letter-spacing: -0.04em;
+}
+
+@media (min-width: 64rem) {
+  .sh-title .text-display {
+    font-size: min(8.6vw, 7.5rem);
+  }
 }
 
 .text-h1 {
@@ -191,7 +197,7 @@ body {
   overflow: clip;
 }
 
-/* .text-mega usa line-height 0.86 (apretado a propósito); sin este
+/* .text-mega usa line-height 0.94 (apretado a propósito); sin este
    padding las descendentes (g, y, p) quedan cortadas por el clip. */
 .text-mega .line-mask {
   padding-bottom: 0.14em;

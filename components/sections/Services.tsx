@@ -1,3 +1,4 @@
+import ServiceRows from "./ServiceRows";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Marquee from "@/components/ui/Marquee";
@@ -95,16 +96,16 @@ export default function Services() {
         />
       </div>
 
-      <div className="my-12">
+      <div className="my-20">
         <Marquee items={["Bienestar Emocional", "Crecimiento Personal", "Equilibrio Mental"]} />
       </div>
 
       <div className="mx-auto max-w-6xl">
         {/* Servicios como filas indexadas */}
-        <div>
+        <ServiceRows>
           {services.map(({ key, title, shortDesc, description, benefits, Icon, cta, badge }, i) => (
-            <Reveal key={key}>
-              <article className="rule row-bar group grid gap-6 py-9 transition-colors duration-300 hover:bg-paper/40 md:grid-cols-12 md:px-4">
+            <div key={key}>
+              <article className="rule row-bar group grid gap-6 py-14 transition-colors duration-300 hover:bg-paper/40 md:grid-cols-12 md:px-4">
                 <div className="md:col-span-1">
                   <span className="index text-2xl text-accent">
                     S{String(i + 1).padStart(2, "0")}
@@ -151,10 +152,10 @@ export default function Services() {
                   )}
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
           <div className="rule" />
-        </div>
+        </ServiceRows>
 
         {/* Banner primera sesión — glass */}
         <Reveal className="mt-16">
