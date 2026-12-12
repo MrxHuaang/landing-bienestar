@@ -39,13 +39,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Angela Sophia" }],
   alternates: { canonical: "/" },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/assets/favicon.png", type: "image/png" },
-    ],
-    apple: "/assets/favicon.png",
-  },
   openGraph: {
     type: "website",
     locale: "es_CO",
