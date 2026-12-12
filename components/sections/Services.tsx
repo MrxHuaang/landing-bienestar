@@ -9,7 +9,6 @@ import {
   MonitorIcon,
   GroupIcon,
   CheckIcon,
-  GiftIcon,
   InstagramIcon,
   TikTokIcon,
   YouTubeIcon,
@@ -157,36 +156,22 @@ export default function Services() {
           <div className="rule" />
         </div>
 
-        {/* Banner primera sesión gratis — glass */}
+        {/* Banner primera sesión — glass */}
         <Reveal className="mt-16">
           <div className="glass-strong relative overflow-hidden rounded-3xl p-8 sm:p-12">
             <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <span className="label inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 text-accent-deep">
-                  <GiftIcon className="h-4 w-4" />
-                  Oferta especial
-                </span>
-                <h3 className="text-h1 mt-5 text-ink">
-                  Primera sesión <span className="text-accent">¡GRATIS!</span>
+                <h3 className="text-h1 text-ink">
+                  Tu <span className="text-accent">primera sesión</span>
                 </h3>
                 <p className="mt-3 max-w-lg text-ink-soft">
-                  Da el primer paso hacia tu bienestar emocional. Agenda una sesión de
-                  valoración sin compromiso.
+                  Agenda tu primera sesión de acompañamiento psicológico online a una
+                  tarifa especial. Hablaremos de lo que te trae a consulta y de cómo
+                  puedo acompañarte.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {["Sin costo", "Online"].map((t) => (
-                    <span
-                      key={t}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper/60 px-3 py-1.5 text-sm font-medium text-ink-soft"
-                    >
-                      <CheckIcon className="h-4 w-4 text-accent-deep" />
-                      {t}
-                    </span>
-                  ))}
-                </div>
               </div>
               <WhatsAppButton intent="consulta" size="lg">
-                Agendar sesión gratis
+                Agendar mi sesión
               </WhatsAppButton>
             </div>
           </div>

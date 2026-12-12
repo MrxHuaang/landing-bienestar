@@ -15,7 +15,7 @@ sensible — la página debe transmitir calma y competencia, nunca presión.
 ## Product Purpose
 
 Landing de conversión única: presentar a Angela Sophia (psicóloga) y llevar al
-visitante a agendar una primera sesión gratuita vía WhatsApp. No hay más
+visitante a agendar una primera sesión vía WhatsApp. No hay más
 funnel: una página, un CTA repetido con intenciones distintas (consulta,
 individual, online, comunidad de talleres).
 

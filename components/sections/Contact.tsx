@@ -31,8 +31,8 @@ export default function Contact() {
                   Estoy aquí para acompañarte
                 </h3>
                 <p className="mt-4 max-w-md text-bone/75">
-                  Escríbeme por WhatsApp y agenda tu primera sesión de valoración sin
-                  compromiso. Sin costo, sin presión.
+                  Si tienes dudas antes de agendar tu primera sesión, escríbeme.
+                  Podemos hablar con calma y sin compromiso.
                 </p>
                 <div className="mt-8">
                   <Magnetic>

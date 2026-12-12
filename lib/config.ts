@@ -1,6 +1,5 @@
 /**
  * Fuente única de datos de contacto, redes y servicios.
- * Copy preservado verbatim del sitio original.
  */
 
 export const site = {
@@ -34,7 +33,7 @@ export const social = {
 export const WHATSAPP_COMMUNITY_URL =
   "https://chat.whatsapp.com/IYZ5LL4yjSn1jbCoX3ycQZ";
 
-/** Mensajes prellenados por intención (del sitio original). */
+/** Mensajes prellenados por intención. */
 export const whatsappMessages = {
   general:
     "Hola, me gustaría obtener más información sobre tus servicios.",
@@ -45,7 +44,7 @@ export const whatsappMessages = {
   grupal:
     "Hola, quiero obtener información sobre los próximos talleres grupales. ¿Qué temáticas están disponibles y cuándo inician?",
   consulta:
-    "Hola, me gustaría agendar una consulta inicial gratuita para conocer qué servicio se adapta mejor a mis necesidades.",
+    "Hola, me gustaría agendar mi primera sesión. ¿Podrías contarme cuál es la tarifa y qué horarios tienes disponibles?",
 } as const;
 
 export type WhatsAppIntent = keyof typeof whatsappMessages;
